@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+resources/bin/
+.env
+*.log
+.DS_Store
+*.tsbuildinfo
+
+# Private notes, not part of the public repo
+plan.md
