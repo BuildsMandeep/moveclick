@@ -1,0 +1,681 @@
+---
+import Stage from '../components/Stage.astro'
+import Base from '../layouts/Base.astro'
+import { REPO_URL, SITE_URL, SKYDIVE_FACTS_CHECKED, SKYDIVE_SOURCE_URL } from '../../site.config.mjs'
+
+const title = 'MoveClick: free, open-source OpenAI Skydive alternative for Mac'
+const description =
+  'MoveClick is a free, open-source alternative to OpenAI Skydive. An AI model of your choice operates your Mac step by step, with your own API key and no subscription.'
+
+const steps = [
+  {
+    name: 'Look',
+    text: 'MoveClick takes a screenshot and resizes it on your Mac, so the model sees exactly the pixels MoveClick will act on.'
+  },
+  {
+    name: 'Decide',
+    text: 'The model picks one action from a fixed list: click, type, press a key, scroll, open an app, wait or finish. There is no tool for shell commands.'
+  },
+  {
+    name: 'Act',
+    text: 'A small native helper moves the mouse and types. Anything that sends, deletes or pays waits for your OK first.'
+  },
+  {
+    name: 'Check',
+    text: 'MoveClick compares the screen before and after, on your Mac, and tells the model whether anything changed before it picks the next step.'
+  }
+]
+
+const compare = [
+  {
+    row: 'Price',
+    ours: 'Free and open source. You pay your AI provider only for what you use.',
+    theirs: 'Part of the ChatGPT Mac app. Needs a paid ChatGPT plan, and use counts against that plan.'
+  },
+  {
+    row: 'AI models',
+    ours: 'Anthropic, OpenAI, Google Gemini, or any OpenAI-compatible endpoint, including local servers.',
+    theirs: 'OpenAI models.'
+  },
+  {
+    row: 'Your screenshots go to',
+    ours: 'Only the provider you choose, using your own key. MoveClick has no server.',
+    theirs: 'OpenAI.'
+  },
+  { row: 'Source code', ours: 'Open, Apache-2.0 license.', theirs: 'Closed.' },
+  { row: 'Voice control', ours: 'Not yet. Planned.', theirs: 'Yes.' },
+  { row: 'Platforms', ours: 'macOS 14 or later. Windows and Linux planned.', theirs: 'macOS.' },
+  { row: 'Available today', ours: 'Early preview. The agent core is built; the app is in progress.', theirs: 'Yes.' }
+]
+
+const safety = [
+  { done: true, text: 'Sending, deleting, paying and other sensitive actions wait for your OK, including risky shortcuts and pressing Return in Mail, Messages or Terminal.' },
+  { done: true, text: 'Pause or stop at any step. Stopping also cancels the request already on its way to the model.' },
+  { done: true, text: 'Every action is checked before it runs: coordinates must be on screen, keys must exist, text has a length limit.' },
+  { done: true, text: 'One action per step, from a fixed list. The model cannot run commands or code.' },
+  { done: false, text: 'Emergency stop from anywhere with Cmd + Shift + Esc.' },
+  { done: false, text: 'API keys encrypted with the macOS Keychain, never stored as plain text.' }
+]
+
+const works = [
+  'Native macOS helper: mouse, keyboard, screenshots, opening and switching apps, tested on a real desktop',
+  'Anthropic and OpenAI-compatible providers, with the model list read from your key',
+  'The step loop with pause, stop, confirmations and step limits',
+  'More than 200 automated tests, plus tests that drive a real Mac desktop'
+]
+const next = ['Encrypted key storage and settings', 'The desktop app: task window, live preview, history', 'A downloadable, signed release with a demo video']
+
+const faq = [
+  {
+    q: 'Is MoveClick free?',
+    a: 'Yes. MoveClick is open source under the Apache-2.0 license. You use your own API key, so you pay your AI provider for the requests a task makes, and nothing to MoveClick.'
+  },
+  {
+    q: 'Is MoveClick made by OpenAI?',
+    a: 'No. MoveClick is an independent open-source project and is not affiliated with OpenAI. Skydive is mentioned only to compare the two.'
+  },
+  {
+    q: 'Can I download it today?',
+    a: 'Not as an app yet. The agent core is built and tested, and the desktop app around it is being built in the open. Developers can build it from source now. Star or watch the GitHub repository to hear about the first release.'
+  },
+  {
+    q: 'Which AI models does it work with?',
+    a: 'Any model that accepts images and supports tool calls, from Anthropic, OpenAI, Google Gemini, or an OpenAI-compatible endpoint such as a local server. MoveClick does not hardcode model names: it lists the models your key can use.'
+  },
+  {
+    q: 'Does it work on Windows or Linux?',
+    a: 'Not yet. macOS comes first. Windows and Linux support is planned and uses the same agent core.'
+  },
+  {
+    q: 'Is it safe to let an AI use my computer?',
+    a: 'MoveClick controls your real mouse and keyboard, so watch it while it works and keep it away from important accounts. Sensitive actions wait for your confirmation, and you can pause or stop it at any step.'
+  }
+]
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'MoveClick',
+    description,
+    url: SITE_URL,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'macOS 14 or later',
+    license: 'https://www.apache.org/licenses/LICENSE-2.0',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    sameAs: [REPO_URL]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  }
+]
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <header class="top wrap">
+    <a class="brand" href="/" aria-label="MoveClick home">
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <span>MoveClick</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#compare">Compare</a>
+      <a href="#safety">Safety</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-quiet gh" href={REPO_URL}>GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>A free, open-source alternative to OpenAI Skydive</h1>
+        <p class="lede">
+          MoveClick lets an AI model operate your Mac with the mouse and keyboard. It looks at the screen, takes one action,
+          checks what changed, and repeats until the task is done. Bring your own API key from Anthropic, OpenAI, Google or a
+          local model. No subscription.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={REPO_URL}>Star on GitHub</a>
+          <a class="btn btn-quiet" href="#how">See how it works</a>
+        </div>
+        <p class="status">
+          <strong>Early preview for macOS.</strong> The agent core works and is tested; the desktop app is being built in the
+          open. <a href={`${REPO_URL}/blob/main/TODO.md`}>Follow the progress</a>.
+        </p>
+      </div>
+      <Stage />
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap">
+        <h2>How each step works</h2>
+        <p class="intro">
+          MoveClick never asks the model for a whole plan up front. Every step is the same four moves, so a wrong click is noticed
+          on the next step instead of ten steps later.
+        </p>
+        <ol class="loop">
+          {
+            steps.map((s, i) => (
+              <li>
+                <span class="n" aria-hidden="true">{i + 1}</span>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="compare" class="wrap section">
+      <h2>MoveClick compared with OpenAI Skydive</h2>
+      <p class="intro">Both let an AI operate a Mac. They differ in who you pay, which models you can use, and where your screenshots go.</p>
+      <div class="table-scroll" role="region" aria-label="Comparison table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" class="ours">MoveClick</th>
+              <th scope="col">OpenAI Skydive</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              compare.map((r) => (
+                <tr>
+                  <th scope="row">{r.row}</th>
+                  <td class="ours" data-label="MoveClick">{r.ours}</td>
+                  <td data-label="OpenAI Skydive">{r.theirs}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Skydive details are from <a href={SKYDIVE_SOURCE_URL}>OpenAI's help article</a>, checked {SKYDIVE_FACTS_CHECKED}.
+        Plans and limits change, so check there for the current terms.
+      </p>
+    </section>
+
+    <section id="safety" class="band">
+      <div class="wrap safety">
+        <div>
+          <h2>Built to be stopped</h2>
+          <p class="intro">
+            An agent that uses your real mouse and keyboard has to be easy to interrupt. These rules live in MoveClick's code, not
+            only in the instructions to the model.
+          </p>
+          <ul class="checks">
+            {
+              safety.map((s) => (
+                <li class={s.done ? 'done' : 'todo'}>
+                  <span class="mark">{s.done ? 'Built' : 'In progress'}</span>
+                  {s.text}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <figure class="confirm" aria-label="Example of a confirmation request">
+          <p class="confirm-title">MoveClick wants to press Return in Mail</p>
+          <p>This may send the message you are writing.</p>
+          <div class="confirm-actions" aria-hidden="true">
+            <span class="fake-btn">Stop task</span>
+            <span class="fake-btn allow">Allow once</span>
+          </div>
+          <figcaption>Example of a confirmation. The task waits until you answer.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="status" class="wrap section status-grid">
+      <div>
+        <h2>What works today</h2>
+        <ul class="plain">{works.map((w) => <li>{w}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Coming next</h2>
+        <ul class="plain">{next.map((w) => <li>{w}</li>)}</ul>
+        <p class="note">
+          Want to help? Read the <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>contributing guide</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="band">
+      <div class="wrap faq">
+        <h2>Questions</h2>
+        {
+          faq.map(({ q, a }) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <h2>Watch MoveClick get built</h2>
+      <p>Star the repository to follow along and hear about the first release.</p>
+      <a class="btn btn-primary" href={REPO_URL}>Star on GitHub</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <nav aria-label="Project">
+        <a href={REPO_URL}>GitHub</a>
+        <a href={`${REPO_URL}/blob/main/LICENSE`}>License</a>
+        <a href={`${REPO_URL}/blob/main/SECURITY.md`}>Security</a>
+        <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>Contribute</a>
+      </nav>
+      <p>
+        MoveClick is an independent open-source project, licensed under Apache-2.0. It is not affiliated with, endorsed by or
+        sponsored by OpenAI. OpenAI and Skydive are trademarks of their owner and are used here only for comparison.
+      </p>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 18px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .top nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .top nav a:not(.btn) {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .top nav a:not(.btn):hover {
+    color: var(--ink);
+  }
+  .top .gh {
+    min-height: 38px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    padding-block: clamp(24px, 6vw, 72px) clamp(48px, 8vw, 96px);
+  }
+  h1 {
+    font-size: clamp(2.3rem, 5.2vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .lede {
+    margin-top: 22px;
+    max-width: 52ch;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .status {
+    margin-top: 22px;
+    max-width: 52ch;
+    padding-left: 14px;
+    border-left: 3px solid var(--confirm);
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .status strong {
+    color: var(--ink);
+  }
+
+  .band {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+  .section {
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+  h2 {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+  }
+  .intro {
+    margin-top: 14px;
+    max-width: var(--measure);
+    color: var(--muted);
+  }
+
+  .loop {
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    counter-reset: none;
+  }
+  .loop li {
+    position: relative;
+    padding: 0 24px 0 0;
+  }
+  .loop li + li {
+    padding-left: 24px;
+    border-left: 1px dashed var(--line);
+  }
+  .loop .n {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--pointer);
+    color: var(--pointer-ink);
+    font-weight: 700;
+  }
+  .loop h3 {
+    margin-top: 16px;
+    font-size: 1.25rem;
+  }
+  .loop p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .table-scroll {
+    margin-top: 32px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+  }
+  th,
+  td {
+    padding: 14px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    font-size: 1.05rem;
+  }
+  tbody th {
+    width: 22%;
+    font-weight: 600;
+  }
+  td {
+    color: var(--muted);
+  }
+  .ours {
+    background: var(--pointer-soft);
+    color: var(--ink);
+  }
+  thead .ours {
+    color: var(--pointer);
+  }
+  .note {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .safety {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .checks {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 14px 16px;
+    align-items: baseline;
+    max-width: var(--measure);
+  }
+  .checks li {
+    display: contents;
+  }
+  .mark {
+    justify-self: start;
+    padding: 1px 9px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--pointer-soft);
+    color: var(--pointer);
+  }
+  .todo .mark {
+    background: var(--desk);
+    color: var(--muted);
+  }
+  .todo {
+    color: var(--muted);
+  }
+
+  .confirm {
+    margin: 8px 0 0;
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--confirm-soft);
+    border: 2px solid var(--confirm);
+  }
+  .confirm-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .confirm p + p {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+  .confirm-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .fake-btn {
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .fake-btn.allow {
+    background: var(--confirm);
+    border-color: var(--confirm);
+    color: #fff;
+  }
+  .confirm figcaption {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 64px);
+  }
+  .status-grid h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  }
+  .plain {
+    margin: 18px 0 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 10px;
+    color: var(--muted);
+  }
+
+  .faq h2 {
+    margin-bottom: 22px;
+  }
+  details {
+    max-width: 820px;
+    border-top: 1px solid var(--line);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    padding: 18px 0;
+    font-weight: 600;
+    font-size: 1.08rem;
+    list-style-position: outside;
+  }
+  details p {
+    padding-bottom: 18px;
+    max-width: var(--measure);
+    color: var(--muted);
+  }
+
+  .closing {
+    padding-block: clamp(64px, 9vw, 112px);
+    text-align: center;
+  }
+  .closing p {
+    margin: 12px auto 26px;
+    color: var(--muted);
+  }
+
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-block: 28px 40px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .foot nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .foot p {
+    max-width: var(--measure);
+  }
+
+  @media (max-width: 900px) {
+    .hero,
+    .safety {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .loop {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 32px;
+    }
+    .loop li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .top nav a:not(.btn) {
+      display: none;
+    }
+    .loop {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .loop li,
+    .loop li + li {
+      padding: 0;
+      border-left: 0;
+    }
+    .status-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* Comparison: one block per row so both products stay visible side by side in reading order. */
+    table {
+      min-width: 0;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tbody,
+    tr,
+    tbody th,
+    tbody td {
+      display: block;
+      width: auto;
+    }
+    tr {
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+    tbody th,
+    tbody td {
+      border-bottom: 0;
+      padding: 10px 16px;
+    }
+    tbody th {
+      padding-top: 16px;
+    }
+    tbody td:last-child {
+      padding-bottom: 16px;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    tbody td.ours::before {
+      color: var(--pointer);
+    }
+    .checks {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 4px;
+    }
+    .checks .mark {
+      margin-top: 12px;
+    }
+  }
+</style>

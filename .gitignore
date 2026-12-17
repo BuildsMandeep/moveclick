@@ -9,3 +9,7 @@ resources/bin/
 
 # Private notes, not part of the public repo
 plan.md
+
+# Astro
+.astro/
+.vercel/

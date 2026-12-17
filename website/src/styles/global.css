@@ -1,0 +1,151 @@
+/* MoveClick site. Palette: a cool macOS-desktop grey, ink navy, pointer blue for anything the
+   agent does, and amber reserved for "needs your OK" (the safety confirmation). */
+:root {
+  --desk: #e9eef3;
+  --surface: #ffffff;
+  --ink: #162033;
+  --muted: #566176;
+  --line: #cfd8e3;
+  --pointer: #1f5eff;
+  --pointer-ink: #ffffff;
+  --pointer-soft: #dbe5ff;
+  --confirm: #b97800;
+  --confirm-soft: #fff1d1;
+  --ok: #1d7f4e;
+  --shadow: 0 1px 2px rgb(22 32 51 / 0.06), 0 12px 32px -12px rgb(22 32 51 / 0.25);
+
+  --font: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --measure: 64ch;
+  --page: 1120px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --desk: #101826;
+    --surface: #18233a;
+    --ink: #e6ecf5;
+    --muted: #9aa7bd;
+    --line: #2a3853;
+    --pointer: #6e9bff;
+    --pointer-ink: #0c1424;
+    --pointer-soft: #1f2f55;
+    --confirm: #f0b43c;
+    --confirm-soft: #3a2c10;
+    --ok: #4cc38a;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--pointer);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pointer);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: var(--gutter);
+  top: 12px;
+  z-index: 10;
+  background: var(--surface);
+  padding: 8px 12px;
+}
+
+/* Buttons: one primary action per screen, the rest are quiet. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 46px;
+  padding: 0 1.15em;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--pointer);
+  color: var(--pointer-ink);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.btn-quiet {
+  color: var(--ink);
+  border-color: var(--line);
+  background: transparent;
+}
+.btn-quiet:hover {
+  background: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
