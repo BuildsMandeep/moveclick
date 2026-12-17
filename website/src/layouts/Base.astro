@@ -5,8 +5,12 @@ interface Props {
   title: string
   description: string
   jsonLd?: object[]
+  /** 'article' adds publish/modify dates for social previews and search engines. */
+  type?: 'website' | 'article'
+  published?: string
+  modified?: string
 }
-const { title, description, jsonLd = [] } = Astro.props
+const { title, description, jsonLd = [], type = 'website', published, modified } = Astro.props
 // One URL per page: "/" not "/index.html", "/compare" not "/compare.html".
 const path = Astro.url.pathname.replace(/(^|\/)index(\.html)?$/, '$1').replace(/\.html$/, '')
 const canonical = new URL(path || '/', Astro.site).href
@@ -26,7 +30,9 @@ const ogImage = new URL('/og.png', Astro.site).href
     <meta name="theme-color" content="#e9eef3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#101826" media="(prefers-color-scheme: dark)" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
     <meta property="og:site_name" content="MoveClick" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

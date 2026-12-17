@@ -1,0 +1,39 @@
+---
+import { REPO_URL } from '../../site.config.mjs'
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Project">
+      <a href="/">Home</a>
+      <a href="/chatgpt-skydive">ChatGPT Skydive guide</a>
+      <a href={REPO_URL}>GitHub</a>
+      <a href={`${REPO_URL}/blob/main/LICENSE`}>License</a>
+      <a href={`${REPO_URL}/blob/main/SECURITY.md`}>Security</a>
+      <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>Contribute</a>
+    </nav>
+    <p>
+      MoveClick is an independent open-source project, licensed under Apache-2.0. It is not affiliated with, endorsed by or
+      sponsored by OpenAI. OpenAI, ChatGPT and Skydive are trademarks of their owner and are used here only to describe and
+      compare.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-block: 28px 40px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-bottom: 14px;
+  }
+  p {
+    max-width: var(--measure);
+  }
+</style>

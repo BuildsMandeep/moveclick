@@ -1,0 +1,626 @@
+---
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import Base from '../layouts/Base.astro'
+import { REPO_URL, SITE_URL, SKYDIVE_SOURCE_URL } from '../../site.config.mjs'
+
+// Every factual statement about Skydive below comes from one of these sources.
+// Re-check the OpenAI help article before changing plan, limit or privacy details.
+const src = {
+  help: SKYDIVE_SOURCE_URL,
+  launch: 'https://macrumors.com/2026/12/14/openai-skydive-real-time-mac-control',
+  sky: 'https://techcrunch.com/2025/10/23/openai-buys-sky-an-ai-interface-for-mac/',
+  inr: 'https://www.fonearena.com/blog/479743/openai-chatgpt-pro-plan-price.html'
+}
+
+const published = '2026-12-18'
+const modified = '2026-12-18'
+const path = '/chatgpt-skydive'
+const title = 'ChatGPT Skydive: what it is, who can use it and how to set it up'
+const description =
+  'A complete guide to ChatGPT Skydive on Mac: eligible plans, macOS 26 requirement, setup, shortcuts, how to stop it, usage limits and credits, privacy, and alternatives.'
+
+const facts = [
+  ['What it is', 'A mode in the ChatGPT Mac app that sees your screen and guides you or operates apps for you, by voice or text'],
+  ['Launched', '14 December 2026'],
+  ['Plans', 'ChatGPT Pro 100, Pro 200 and Pro 500, and Business with a Premium seat. Not Plus, not a Business Standard seat'],
+  ['Regions', 'Pro plans: everywhere ChatGPT is available except the EEA, the UK and Switzerland. Business Premium: everywhere'],
+  ['Requirements', 'A Mac with macOS 26 or later and the ChatGPT desktop app'],
+  ['Windows', 'Not available yet'],
+  ['Default shortcut', 'Control + Space'],
+  ['Stop a task', 'Select Stop, or press Esc twice within one second']
+]
+
+const toc = [
+  ['what-is', 'What is ChatGPT Skydive?'],
+  ['who', 'Who can use Skydive'],
+  ['price-india', 'Skydive price in India'],
+  ['requirements', 'Requirements'],
+  ['setup', 'How to set up Skydive'],
+  ['use', 'How to use Skydive'],
+  ['stop', 'How to stop Skydive'],
+  ['limits', 'Usage limits and credits'],
+  ['privacy', 'Privacy: what Skydive sees and keeps'],
+  ['missing', 'Skydive is not showing up'],
+  ['alternatives', 'If you can’t use Skydive'],
+  ['faq', 'FAQ']
+]
+
+const faq = [
+  {
+    q: 'Is ChatGPT Skydive free?',
+    a: 'No. Skydive is included with ChatGPT Pro 100, Pro 200 and Pro 500, and with a Premium seat in ChatGPT Business. It is not included with ChatGPT Plus or a Business Standard seat.'
+  },
+  {
+    q: 'Is Skydive available on Windows?',
+    a: 'Not yet. Skydive works only in the ChatGPT desktop app for Mac, and upgrading your plan does not add it on a Windows computer. OpenAI has said it is working on Windows support but has not given a date.'
+  },
+  {
+    q: 'Can I use Skydive in India?',
+    a: 'Yes, with an eligible plan and a Mac on macOS 26 or later. OpenAI excludes Pro plans only in the EEA, the UK and Switzerland, so ChatGPT Pro subscribers in India are eligible.'
+  },
+  {
+    q: 'What is the Skydive keyboard shortcut?',
+    a: 'Control + Space by default. You choose it during setup and can change it later in Skydive’s settings under Keyboard shortcuts. Command + D switches between voice and typing.'
+  },
+  {
+    q: 'How do I stop Skydive?',
+    a: 'Select Stop to end the current task, or press Esc twice within one second. If the text field has a blinking cursor, use Stop instead, because Esc can clear your draft. Selecting X only minimizes Skydive.'
+  },
+  {
+    q: 'Does OpenAI train on Skydive data?',
+    a: 'OpenAI says it does not retain video or audio from the Skydive app and does not train on data from it. If Skydive opens a chat in ChatGPT or Codex, that chat follows your normal ChatGPT training settings.'
+  },
+  {
+    q: 'Why don’t I see Skydive in ChatGPT?',
+    a: 'Check that you are signed in to a Pro account or a Business workspace with a Premium seat, that your Mac runs macOS 26 or later, and that the app is up to date (Check for Updates in the app menu). Then quit and reopen ChatGPT and look next to your profile at the bottom of the sidebar.'
+  }
+]
+
+const url = new URL(path, SITE_URL).href
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: published,
+    dateModified: modified,
+    mainEntityOfPage: url,
+    image: new URL('/og.png', SITE_URL).href,
+    author: { '@type': 'Organization', name: 'MoveClick maintainers', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: 'MoveClick', url: SITE_URL, logo: new URL('/favicon.svg', SITE_URL).href }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'MoveClick', item: SITE_URL + '/' },
+      { '@type': 'ListItem', position: 2, name: 'ChatGPT Skydive guide', item: url }
+    ]
+  }
+]
+
+const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+---
+
+<Base title={`${title} (2026 guide)`} description={description} jsonLd={jsonLd} type="article" published={published} modified={modified}>
+  <SiteHeader />
+
+  <main id="main" class="wrap article-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MoveClick</a> <span aria-hidden="true">/</span> ChatGPT Skydive guide</nav>
+
+    <article class="prose">
+      <header class="head">
+        <h1>ChatGPT Skydive: what it is, who can use it and how to set it up</h1>
+        <p class="byline">
+          By the MoveClick maintainers. Updated <time datetime={modified}>{fmt(modified)}</time>.
+        </p>
+        <p class="disclosure">
+          We build <a href="/">MoveClick</a>, an open-source app that also lets an AI operate a Mac, so we have a stake in this
+          topic. This guide sticks to what OpenAI publishes, with a link to the source for each detail.
+        </p>
+      </header>
+
+      <section class="facts" aria-labelledby="facts-h">
+        <h2 id="facts-h">Skydive at a glance</h2>
+        <dl>
+          {
+            facts.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="src">Source: <a href={src.help}>OpenAI Help Center, “Using Skydive on your Mac”</a>.</p>
+      </section>
+
+      <nav class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">In this guide</h2>
+        <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+      </nav>
+
+      <h2 id="what-is">What is ChatGPT Skydive?</h2>
+      <p>
+        Skydive is a mode in the ChatGPT desktop app for Mac that can see your screen and work with the apps on it. You type a
+        request or say it out loud, and Skydive either shows you how to do something or does it for you with its own cursor
+        while you watch.
+      </p>
+      <p>It works in two ways:</p>
+      <ul>
+        <li>
+          <strong>Guide.</strong> Ask “Where do I turn on dark mode?” and Skydive points at the right control or explains where
+          it is. It can draw and leave notes on screen.
+        </li>
+        <li>
+          <strong>Do.</strong> Ask “Can you turn it on for me?” and Skydive clicks and types to make the change itself.
+        </li>
+      </ul>
+      <p>
+        You can change your instructions while it works, and it can start before you finish speaking. OpenAI launched Skydive on
+        14 December 2026 and, according to <a href={src.launch}>launch coverage</a>, describes it as more than ten times faster
+        than ChatGPT’s earlier computer use. It follows OpenAI’s <a href={src.sky}>acquisition of Sky</a>, an AI app for the Mac.
+      </p>
+
+      <h2 id="who">Who can use Skydive</h2>
+      <p>Skydive depends on your ChatGPT plan and, for Pro plans, on where you live.</p>
+      <div class="table-scroll" role="region" aria-label="Skydive availability by plan" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">ChatGPT plan</th><th scope="col">Skydive</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pro 100, Pro 200, Pro 500</th><td>Included, except in the EEA, the UK and Switzerland</td></tr>
+            <tr><th scope="row">Business, Premium seat</th><td>Included everywhere ChatGPT is available, including the EEA, the UK and Switzerland</td></tr>
+            <tr><th scope="row">Business, Standard seat</th><td>Not included. You can ask your workspace for a Premium seat</td></tr>
+            <tr><th scope="row">Plus</th><td>Not included</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        According to <a href={src.launch}>launch coverage</a>, OpenAI is working on wider regional access for Pro users. Plans
+        change, so check the <a href={src.help}>OpenAI help article</a> for the current list.
+      </p>
+
+      <h2 id="price-india">Skydive price in India</h2>
+      <p>
+        There is no separate Skydive subscription: it comes with the plans above. India is not one of the excluded regions, so a
+        ChatGPT Pro subscription in India includes Skydive. Indian pricing for ChatGPT Pro has been <a href={src.inr}>reported at ₹10,699 a month including GST</a>. Prices vary by tier and change over time, so confirm on
+        ChatGPT’s pricing page before you subscribe.
+      </p>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li><strong>macOS 26 or later.</strong> Older versions of macOS can’t run Skydive.</li>
+        <li><strong>The ChatGPT desktop app for Mac</strong>, updated to the latest version.</li>
+        <li><strong>An eligible plan</strong>, as listed above.</li>
+        <li>
+          <strong>Not Windows.</strong> Skydive is Mac-only for now. Upgrading your plan does not add it on a Windows computer.
+        </li>
+      </ul>
+
+      <h2 id="setup">How to set up Skydive</h2>
+      <ol class="steps">
+        <li>Open ChatGPT on your Mac and select <strong>Skydive</strong> at the bottom of the sidebar.</li>
+        <li>
+          Allow <strong>Screen Recording</strong> when setup asks, so Skydive can see your screen.
+        </li>
+        <li>
+          Allow Skydive to click and type: turn it on under <strong>Accessibility</strong> (shown as “Device Control and Data
+          Access” on some systems). If it is not in the list, drag its icon from the setup window into the list.
+        </li>
+        <li>
+          Allow the <strong>Microphone</strong> only if you want to talk to Skydive. Skip it if you will type.
+        </li>
+        <li>
+          Choose a <strong>keyboard shortcut</strong> that you don’t use for anything else. The default is Control + Space.
+        </li>
+      </ol>
+      <p>
+        To change a permission later, open System Settings &gt; Privacy &amp; Security and switch Skydive on or off under that
+        permission.
+      </p>
+
+      <h2 id="use">How to use Skydive</h2>
+      <ul>
+        <li>
+          <strong>Open it</strong> by selecting Skydive in the ChatGPT app or pressing your shortcut. It appears at the top center
+          of the screen. Drag it to either top corner if it’s in the way.
+        </li>
+        <li>
+          <strong>Talk or type.</strong> Type in the text field or select the microphone to speak. Command + D switches between
+          voice and typing.
+        </li>
+        <li>
+          <strong>Hide it</strong> by pressing the shortcut again or selecting X. X minimizes Skydive; to quit it, right-click its
+          Dock icon and choose Quit.
+        </li>
+        <li>
+          <strong>Clear drawings and notes</strong> by asking Skydive, or with the X in a drawing’s upper-left corner.
+        </li>
+        <li>
+          <strong>Add custom instructions</strong> in Skydive’s settings, next to Custom instructions.
+        </li>
+        <li>
+          <strong>Choose how fast it acts:</strong> Deliberate, Balanced (the default) or Fast. This is separate from model speed:
+          everyone starts on Default, and Pro 500 can switch to Fastest, which uses your allowance faster.
+        </li>
+      </ul>
+      <p class="tip">
+        Watch what Skydive does, especially before it sends a message or shares something sensitive. OpenAI’s own guidance says
+        the same, and launch reports say Skydive asks you to review sensitive actions such as sending messages or permanently
+        deleting files.
+      </p>
+
+      <h2 id="stop">How to stop Skydive</h2>
+      <ul>
+        <li><strong>Select Stop</strong> to end the current task without closing Skydive.</li>
+        <li>
+          <strong>Press Esc twice within one second.</strong> If the text field has a blinking cursor, use Stop instead: Esc can
+          clear what you were typing.
+        </li>
+        <li>
+          <strong>Move the mouse or type</strong> to pause it. Some actions may still finish.
+        </li>
+        <li><strong>Mute listening</strong> by expanding the text field and selecting the microphone icon.</li>
+      </ul>
+
+      <h2 id="limits">Usage limits and credits</h2>
+      <p>
+        Skydive does not have its own quota. It shares your plan’s included usage with ChatGPT Work and Codex, measured over a
+        five-hour window and a weekly window.
+      </p>
+      <ul>
+        <li>
+          <strong>What counts:</strong> time from when you start typing or Skydive starts listening. Background listening counts
+          even when you are not speaking, so minimize or mute Skydive when you are done.
+        </li>
+        <li>
+          <strong>Warnings:</strong> notices between 10% and 90% are information, not charges.
+        </li>
+        <li>
+          <strong>The 50% check:</strong> the first time you pass half of the five-hour or weekly allowance, Skydive pauses the
+          task, stops listening and asks whether to continue. This happens once per window.
+        </li>
+        <li>
+          <strong>At 100%:</strong> the task does not stop by itself. “Limit reached” and “Using credits” are warnings. If you
+          have no credits left, Skydive ends the session with “Out of usage”.
+        </li>
+        <li>
+          <strong>Credits:</strong> after the included allowance, Skydive bills credits by the second: 50 credits a minute at
+          Default speed, so a five-minute task uses 250 credits. Fastest uses ten times as much (2,500 credits for five minutes).
+          Pro users buy credits under Settings &gt; Usage; Business members can use workspace credits if their admin allows it.
+        </li>
+      </ul>
+
+      <h2 id="privacy">Privacy: what Skydive sees and keeps</h2>
+      <blockquote>
+        <p>“We do not retain any video or audio data from the Skydive app, and we do not train on any data from the Skydive app.”</p>
+        <footer>OpenAI, <a href={src.help}>Using Skydive on your Mac</a></footer>
+      </blockquote>
+      <ul>
+        <li>Skydive sees only what is on your screen at that moment, and hears audio only while it is on and listening.</li>
+        <li>
+          If Skydive opens a conversation in ChatGPT or Codex, that conversation follows your normal ChatGPT data and training
+          settings.
+        </li>
+        <li>
+          Skydive has to see your screen to work. Close windows you don’t want it to see, such as banking or private messages,
+          before you start a task.
+        </li>
+      </ul>
+
+      <h2 id="missing">Skydive is not showing up</h2>
+      <ol class="steps">
+        <li>Make sure you are signed in to a Pro account, or a Business workspace where you have a Premium seat.</li>
+        <li>Check that your Mac runs macOS 26 or later (Apple menu &gt; About This Mac).</li>
+        <li>In the ChatGPT app menu, choose <strong>Check for Updates</strong> and install any update.</li>
+        <li>Quit ChatGPT completely and open it again.</li>
+        <li>Look for Skydive next to your profile at the bottom of the sidebar.</li>
+      </ol>
+      <p>
+        If you are on a Pro plan in the EEA, the UK or Switzerland, Skydive will not appear yet, whatever you do.
+      </p>
+
+      <h2 id="alternatives">If you can’t use Skydive</h2>
+      <p>The most common reasons people can’t use Skydive are:</p>
+      <ul>
+        <li>a Windows or Linux computer, or a Mac that can’t run macOS 26;</li>
+        <li>a Plus or Business Standard plan, or a Pro plan in the EEA, the UK or Switzerland;</li>
+        <li>wanting to use a model from another provider, or a local model.</li>
+      </ul>
+      <p>
+        If that’s you, open-source desktop agents are an option. They run on your own computer, and you connect them to an AI
+        provider with your own API key and pay that provider for what you use. They are newer and rougher than Skydive: expect
+        more setup, fewer features and no voice in some of them.
+      </p>
+      <p>
+        <a href="/">MoveClick</a> is one of them. It runs on macOS 14 or later, works with Anthropic, OpenAI, Google Gemini or any
+        OpenAI-compatible endpoint, and asks for your OK before sensitive actions. It is an early preview today: the agent core is
+        built and tested, the desktop app is in progress, and it has no voice control yet. See <a href="/#compare">how MoveClick compares with Skydive</a> or <a href={REPO_URL}>follow it on GitHub</a>.
+      </p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        {
+          faq.map(({ q, a }) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))
+        }
+      </div>
+
+      <section class="sources" aria-labelledby="sources-h">
+        <h2 id="sources-h">Sources</h2>
+        <ul>
+          <li><a href={src.help}>OpenAI Help Center: Using Skydive on your Mac</a> (plans, requirements, setup, limits, privacy)</li>
+          <li><a href={src.launch}>MacRumors: launch coverage, 14 December 2026</a> (launch date and announcement details)</li>
+          <li><a href={src.sky}>TechCrunch: OpenAI buys Sky</a></li>
+          <li><a href={src.inr}>FoneArena: ChatGPT Pro pricing in India</a></li>
+        </ul>
+        <p>
+          Spotted something out of date? <a href={`${REPO_URL}/issues/new/choose`}>Open an issue</a> and we’ll fix it.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <SiteFooter />
+</Base>
+
+<style>
+  .article-wrap {
+    padding-bottom: clamp(48px, 8vw, 96px);
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding-top: clamp(8px, 3vw, 24px);
+  }
+  .crumbs a {
+    color: var(--muted);
+  }
+
+  .prose {
+    max-width: 72ch;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  .head {
+    padding-block: clamp(20px, 4vw, 40px) 8px;
+  }
+  .prose h1 {
+    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  .byline {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .disclosure {
+    margin-top: 12px;
+    padding-left: 14px;
+    border-left: 3px solid var(--confirm);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .prose > h2 {
+    margin-top: clamp(44px, 6vw, 64px);
+    font-size: clamp(1.55rem, 2.8vw, 2rem);
+    font-weight: 800;
+    scroll-margin-top: 16px;
+  }
+  .prose > p,
+  .prose > ul,
+  .prose > ol,
+  .prose > .table-scroll,
+  .prose > blockquote {
+    margin-top: 18px;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25em;
+    display: grid;
+    gap: 10px;
+  }
+  .prose li::marker {
+    color: var(--muted);
+  }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0 !important;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.6em;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.12em;
+    display: grid;
+    place-items: center;
+    width: 1.75em;
+    height: 1.75em;
+    border-radius: 50%;
+    background: var(--pointer);
+    color: var(--pointer-ink);
+    font-size: 0.85em;
+    font-weight: 700;
+  }
+
+  .facts {
+    margin-top: 28px;
+    padding: 22px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .facts h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .facts dl {
+    margin: 14px 0 0;
+    display: grid;
+    gap: 0;
+  }
+  .facts dl div {
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+  }
+  .facts dt {
+    font-weight: 600;
+  }
+  .facts dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .src {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .toc {
+    margin-top: 28px;
+  }
+  .toc h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .toc ol {
+    margin-top: 10px;
+    columns: 2;
+    column-gap: 32px;
+    display: block;
+    font-size: 1rem;
+  }
+  .toc li {
+    break-inside: avoid;
+    margin-bottom: 6px;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    min-width: 460px;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  th,
+  td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  tbody th {
+    font-weight: 600;
+    width: 40%;
+  }
+  td {
+    color: var(--muted);
+  }
+
+  .tip {
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--confirm-soft);
+    border: 1px solid var(--confirm);
+    font-size: 1rem;
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding: 4px 0 4px 20px;
+    border-left: 4px solid var(--pointer);
+  }
+  blockquote p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  blockquote footer {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .faq {
+    margin-top: 12px;
+  }
+  details {
+    border-top: 1px solid var(--line);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-weight: 600;
+  }
+  details p {
+    padding-bottom: 16px;
+    color: var(--muted);
+  }
+
+  .sources {
+    margin-top: clamp(44px, 6vw, 64px);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .sources h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sources ul {
+    margin-top: 12px;
+  }
+  .sources p {
+    margin-top: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .toc ol {
+      columns: 1;
+    }
+    .facts dl div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+</style>

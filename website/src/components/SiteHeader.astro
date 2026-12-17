@@ -1,0 +1,58 @@
+---
+import { REPO_URL } from '../../site.config.mjs'
+---
+
+<header class="top wrap">
+  <a class="brand" href="/" aria-label="MoveClick home">
+    <img src="/favicon.svg" alt="" width="28" height="28" />
+    <span>MoveClick</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/#how">How it works</a>
+    <a href="/#compare">Compare</a>
+    <a href="/chatgpt-skydive">Skydive guide</a>
+    <a href="/#faq">FAQ</a>
+    <a class="btn btn-quiet gh" href={REPO_URL}>GitHub</a>
+  </nav>
+</header>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 18px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  nav a:not(.btn) {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav a:not(.btn):hover {
+    color: var(--ink);
+  }
+  .gh {
+    min-height: 38px;
+  }
+  @media (max-width: 760px) {
+    nav a:not(.btn) {
+      display: none;
+    }
+  }
+</style>
