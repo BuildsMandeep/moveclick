@@ -1,4 +1,6 @@
 ---
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
 import Stage from '../components/Stage.astro'
 import Base from '../layouts/Base.astro'
 import { REPO_URL, SITE_URL, SKYDIVE_FACTS_CHECKED, SKYDIVE_SOURCE_URL } from '../../site.config.mjs'
@@ -40,11 +42,11 @@ const compare = [
   {
     row: 'Your screenshots go to',
     ours: 'Only the provider you choose, using your own key. MoveClick has no server.',
-    theirs: 'OpenAI.'
+    theirs: 'OpenAI. OpenAI says it does not keep Skydive video or audio and does not train on it.'
   },
   { row: 'Source code', ours: 'Open, Apache-2.0 license.', theirs: 'Closed.' },
   { row: 'Voice control', ours: 'Not yet. Planned.', theirs: 'Yes.' },
-  { row: 'Platforms', ours: 'macOS 14 or later. Windows and Linux planned.', theirs: 'macOS.' },
+  { row: 'Platforms', ours: 'macOS 14 or later. Windows and Linux planned.', theirs: 'macOS 26 or later, in the ChatGPT Mac app.' },
   { row: 'Available today', ours: 'Early preview. The agent core is built; the app is in progress.', theirs: 'Yes.' }
 ]
 
@@ -114,19 +116,7 @@ const jsonLd = [
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd}>
-  <header class="top wrap">
-    <a class="brand" href="/" aria-label="MoveClick home">
-      <img src="/favicon.svg" alt="" width="28" height="28" />
-      <span>MoveClick</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#compare">Compare</a>
-      <a href="#safety">Safety</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn-quiet gh" href={REPO_URL}>GitHub</a>
-    </nav>
-  </header>
+  <SiteHeader />
 
   <main id="main">
     <section class="hero wrap">
@@ -197,7 +187,7 @@ const jsonLd = [
       </div>
       <p class="note">
         Skydive details are from <a href={SKYDIVE_SOURCE_URL}>OpenAI's help article</a>, checked {SKYDIVE_FACTS_CHECKED}.
-        Plans and limits change, so check there for the current terms.
+        Plans and limits change, so check there for the current terms. For setup, limits and privacy details, read our <a href="/chatgpt-skydive">complete guide to ChatGPT Skydive</a>.
       </p>
     </section>
 
@@ -267,57 +257,10 @@ const jsonLd = [
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
-      <nav aria-label="Project">
-        <a href={REPO_URL}>GitHub</a>
-        <a href={`${REPO_URL}/blob/main/LICENSE`}>License</a>
-        <a href={`${REPO_URL}/blob/main/SECURITY.md`}>Security</a>
-        <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>Contribute</a>
-      </nav>
-      <p>
-        MoveClick is an independent open-source project, licensed under Apache-2.0. It is not affiliated with, endorsed by or
-        sponsored by OpenAI. OpenAI and Skydive are trademarks of their owner and are used here only for comparison.
-      </p>
-    </div>
-  </footer>
+  <SiteFooter />
 </Base>
 
 <style>
-  .top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-block: 18px;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
-  }
-  .top nav {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-  }
-  .top nav a:not(.btn) {
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .top nav a:not(.btn):hover {
-    color: var(--ink);
-  }
-  .top .gh {
-    min-height: 38px;
-  }
-
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -580,22 +523,6 @@ const jsonLd = [
     color: var(--muted);
   }
 
-  .foot {
-    border-top: 1px solid var(--line);
-    padding-block: 28px 40px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .foot nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-bottom: 14px;
-  }
-  .foot p {
-    max-width: var(--measure);
-  }
-
   @media (max-width: 900px) {
     .hero,
     .safety {
@@ -611,9 +538,6 @@ const jsonLd = [
     }
   }
   @media (max-width: 640px) {
-    .top nav a:not(.btn) {
-      display: none;
-    }
     .loop {
       grid-template-columns: minmax(0, 1fr);
     }
