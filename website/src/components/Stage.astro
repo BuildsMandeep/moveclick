@@ -1,0 +1,383 @@
+---
+// Hero illustration: one task, step by step, exactly the way the agent loop works
+// (one structured action per step, then a check of what changed on screen).
+// Without JavaScript, or with reduced motion, it shows the finished state.
+const steps = [
+  { call: 'launch_application', arg: '"TextEdit"', result: 'Screen changed. Front app: TextEdit' },
+  { call: 'click', arg: '612, 388', result: 'Caret placed in the document' },
+  { call: 'type_text', arg: '"milk, eggs, coffee"', result: 'Screen changed. Text visible' },
+  { call: 'finish', arg: '"Typed the list in TextEdit."', result: 'Task complete' }
+]
+---
+
+<figure class="stage" data-stage data-final aria-labelledby="stage-caption">
+  <div class="screen" aria-hidden="true">
+    <div class="menubar"><span class="apple"></span><span class="front" data-front>Finder</span></div>
+    <div class="win" data-win>
+      <div class="titlebar"><i></i><i></i><i></i><span>Untitled</span></div>
+      <div class="doc"><span data-typed>milk, eggs, coffee</span><b class="caret" data-caret></b></div>
+    </div>
+    <div class="dock"><span></span><span></span><span class="te"></span><span></span></div>
+    <span class="ripple" data-ripple></span>
+    <svg class="cursor" data-cursor viewBox="0 0 24 24" width="22" height="22">
+      <path d="M5 3v15.4l4-3.7 2.7 6 2.8-1.3-2.7-5.9 5.5-.4z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+
+  <div class="log">
+    <p class="goal"><span>Task</span> Open TextEdit and type a shopping list</p>
+    <ol>
+      {
+        steps.map((s) => (
+          <li data-step>
+            <code>
+              {s.call}(<span class="arg">{s.arg}</span>)
+            </code>
+            <span class="result">{s.result}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <figcaption id="stage-caption">
+    <span>An illustration of one task. Each step is one action, checked before the next.</span>
+    <button type="button" class="replay" data-replay hidden>Replay</button>
+  </figcaption>
+</figure>
+
+<style>
+  .stage {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* The pretend screen */
+  .screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background:
+      radial-gradient(120% 90% at 80% 0%, #9fb8e8 0%, transparent 60%),
+      linear-gradient(160deg, #5f7fb8, #2c4a80);
+    overflow: hidden;
+  }
+  .menubar {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 7%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 3%;
+    background: rgb(255 255 255 / 0.55);
+    font-size: clamp(9px, 1.6vw, 12px);
+    font-weight: 700;
+    color: #1b2333;
+  }
+  .apple {
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    background: #1b2333;
+  }
+  .win {
+    position: absolute;
+    left: 14%;
+    top: 15%;
+    width: 62%;
+    height: 62%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px -8px rgb(0 0 0 / 0.45);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 12%;
+    padding-inline: 3%;
+    border-bottom: 1px solid #e4e7ec;
+    font-size: clamp(8px, 1.4vw, 11px);
+    color: #59606d;
+  }
+  .titlebar i {
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .titlebar i:nth-child(2) {
+    background: #febc2e;
+  }
+  .titlebar i:nth-child(3) {
+    background: #28c840;
+  }
+  .titlebar span {
+    margin-inline: auto;
+    padding-right: 3em;
+  }
+  .doc {
+    padding: 5% 6%;
+    font-family: var(--mono);
+    font-size: clamp(9px, 1.7vw, 13px);
+    color: #1b2333;
+  }
+  .caret {
+    display: inline-block;
+    width: 1.5px;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background: #1b2333;
+  }
+  .dock {
+    position: absolute;
+    left: 50%;
+    bottom: 3%;
+    translate: -50% 0;
+    display: flex;
+    gap: 6px;
+    padding: 5px 7px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.35);
+  }
+  .dock span {
+    width: clamp(14px, 3vw, 22px);
+    aspect-ratio: 1;
+    border-radius: 5px;
+    background: rgb(255 255 255 / 0.75);
+  }
+  .dock .te {
+    background: #f4f4f4;
+    box-shadow: inset 0 -4px 0 #c9cfd8;
+  }
+  .cursor {
+    position: absolute;
+    left: 78%;
+    top: 70%;
+    width: clamp(16px, 3vw, 22px);
+    height: auto;
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
+    transition:
+      left 0.7s cubic-bezier(0.45, 0, 0.2, 1),
+      top 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .ripple {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+    border: 2px solid var(--pointer);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ripple.is-on {
+    animation: ripple 0.55s ease-out;
+  }
+  @keyframes ripple {
+    from {
+      opacity: 1;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.4);
+    }
+  }
+
+  /* The action log */
+  .log {
+    padding: 18px 20px 6px;
+    border-top: 1px solid var(--line);
+  }
+  .goal {
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+  .goal span {
+    display: inline-block;
+    margin-right: 0.5em;
+    padding: 0 0.5em;
+    border-radius: 6px;
+    background: var(--pointer-soft);
+    color: var(--pointer);
+    font-size: 0.85em;
+  }
+  .log ol {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .log li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding-left: 14px;
+    border-left: 2px solid var(--pointer);
+    transition:
+      opacity 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .log code {
+    font-size: 0.82rem;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .log .arg {
+    color: var(--pointer);
+  }
+  .result {
+    font-size: 0.85rem;
+    color: var(--ok);
+  }
+  .result::before {
+    content: '✓ ';
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 12px 20px 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .replay {
+    font: inherit;
+    font-weight: 600;
+    color: var(--pointer);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+
+  /* States driven by the script. data-final = everything shown (no-JS default). */
+  .stage:not([data-final]) .log li:not(.is-shown) {
+    opacity: 0;
+  }
+  .stage:not([data-final]) .log li:not(.is-shown) .result,
+  .log li.is-pending .result {
+    visibility: hidden;
+  }
+  .stage:not([data-final]) .win:not(.is-open) {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .caret {
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor,
+    .win,
+    .log li {
+      transition: none;
+    }
+    .caret {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-stage]')
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (stage && !reduce) {
+    const q = <T extends Element>(sel: string) => stage.querySelector<T>(sel)!
+    const win = q<HTMLElement>('[data-win]')
+    const front = q<HTMLElement>('[data-front]')
+    const typed = q<HTMLElement>('[data-typed]')
+    const cursor = q<SVGElement>('[data-cursor]')
+    const ripple = q<HTMLElement>('[data-ripple]')
+    const replay = q<HTMLButtonElement>('[data-replay]')
+    const items = [...stage.querySelectorAll<HTMLElement>('[data-step]')]
+    const fullText = typed.textContent ?? ''
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+    let run = 0
+
+    const moveTo = (x: number, y: number) => {
+      cursor.style.left = `${x}%`
+      cursor.style.top = `${y}%`
+    }
+    const click = (x: number, y: number) => {
+      ripple.style.left = `${x}%`
+      ripple.style.top = `${y}%`
+      ripple.classList.remove('is-on')
+      void ripple.offsetWidth
+      ripple.classList.add('is-on')
+    }
+    // Shows the step's action, waits for the "act" part, then shows the check.
+    const step = async (i: number, act: () => Promise<void>) => {
+      items[i]!.classList.add('is-shown', 'is-pending')
+      await sleep(500)
+      await act()
+      await sleep(350)
+      items[i]!.classList.remove('is-pending')
+      await sleep(450)
+    }
+
+    const play = async () => {
+      const id = ++run
+      const alive = () => id === run
+      replay.hidden = true
+      stage.removeAttribute('data-final')
+      items.forEach((li) => li.classList.remove('is-shown', 'is-pending'))
+      win.classList.remove('is-open')
+      front.textContent = 'Finder'
+      typed.textContent = ''
+      moveTo(78, 70)
+      await sleep(700)
+
+      await step(0, async () => {
+        moveTo(54, 88)
+        await sleep(750)
+        click(54.5, 90)
+        await sleep(300)
+        win.classList.add('is-open')
+        front.textContent = 'TextEdit'
+      })
+      if (!alive()) return
+      await step(1, async () => {
+        moveTo(40, 45)
+        await sleep(750)
+        click(40.5, 46)
+      })
+      if (!alive()) return
+      await step(2, async () => {
+        for (const ch of fullText) {
+          if (!alive()) return
+          typed.textContent += ch
+          await sleep(55)
+        }
+      })
+      if (!alive()) return
+      await step(3, async () => {
+        moveTo(86, 30)
+        await sleep(400)
+      })
+      if (alive()) replay.hidden = false
+    }
+
+    replay.addEventListener('click', () => void play())
+    void play()
+  }
+</script>
