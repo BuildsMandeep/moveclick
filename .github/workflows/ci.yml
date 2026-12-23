@@ -13,9 +13,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Required check. Typecheck and unit tests need no Mac (desktop tests run locally),
+  # so they run on Linux, where runners start right away.
   test:
-    runs-on: macos-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The tests never launch Electron, so skip its ~100 MB download.
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -23,6 +28,17 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run build:native
       - run: npm run typecheck
       - run: npm test
+
+  # Builds the Swift helper. Not a required check: hosted macOS runners can queue for a long time.
+  native:
+    name: native helper (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm run build:native

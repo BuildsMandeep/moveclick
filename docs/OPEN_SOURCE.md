@@ -176,26 +176,12 @@ Unit tests, typecheck and the Swift helper build can run in CI. The real-desktop
 CI machines have no Accessibility / Screen Recording permission, so run them locally before
 each release.
 
-- [x] `.github/workflows/ci.yml`:
-      ```yaml
-      name: CI
-      on: [push, pull_request]
-      permissions:
-        contents: read
-      jobs:
-        test:
-          runs-on: macos-latest
-          steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
-              with:
-                node-version-file: .nvmrc
-                cache: npm
-            - run: npm ci
-            - run: npm run build:native
-            - run: npm run typecheck
-            - run: npm test
-      ```
+- [x] `.github/workflows/ci.yml`, two jobs:
+      - `test` (the required check): `npm ci`, `npm run typecheck`, `npm test` on `ubuntu-latest`.
+        The unit tests need no Mac, and Linux runners start right away.
+      - `native helper (macOS)`: `npm run build:native` on `macos-latest`. Not required, because
+        hosted macOS runners can sit in a queue for a long time (seen: jobs cancelled after
+        "not acquired by Runner ... even after multiple attempts"), which would block every merge.
 - [ ] Add the CI badge to the README.
 - [ ] Later: a `release.yml` that builds and signs the macOS app on tags (Phase H).
 
