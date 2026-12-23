@@ -4,7 +4,7 @@ An open-source, bring-your-own-key AI agent that operates your desktop. You desc
 plain language. MoveClick looks at the screen, decides on one mouse or keyboard action, does it,
 checks the result, and repeats until the task is done.
 
-[![CI](https://github.com/mandeepsng/moveclick/actions/workflows/ci.yml/badge.svg)](https://github.com/mandeepsng/moveclick/actions/workflows/ci.yml)
+[![CI](https://github.com/BuildsMandeep/moveclick/actions/workflows/ci.yml/badge.svg)](https://github.com/BuildsMandeep/moveclick/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Work in progress: not usable as an app yet.**
@@ -50,7 +50,7 @@ Requirements: macOS 14 or newer, Node.js 22 (see `.nvmrc`), Xcode Command Line T
 Swift: `xcode-select --install`).
 
 ```bash
-git clone https://github.com/mandeepsng/moveclick.git
+git clone https://github.com/BuildsMandeep/moveclick.git
 cd moveclick
 npm install
 npm run build:native   # compiles the Swift helper into resources/bin

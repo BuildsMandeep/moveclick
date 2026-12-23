@@ -3,7 +3,7 @@
 // the sitemap, robots.txt and social previews, so search engines index the right address.
 export const SITE_URL = 'https://moveclick.mandeepbuilds.com'
 
-export const REPO_URL = 'https://github.com/mandeepsng/moveclick'
+export const REPO_URL = 'https://github.com/BuildsMandeep/moveclick'
 
 // Source for every statement the page makes about OpenAI Skydive. Re-check it before editing
 // the comparison table.

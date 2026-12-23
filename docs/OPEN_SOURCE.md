@@ -157,7 +157,7 @@ git status            # read the list: no node_modules, out, resources/bin, .env
 git commit -s -m "Initial commit: desktop agent core (driver, providers, engine)"
 
 # Create the GitHub repo as PUBLIC and push.
-gh repo create mandeepsng/moveclick --public --source . --push \
+gh repo create BuildsMandeep/moveclick --public --source . --push \
   --description "Open-source, bring-your-own-key AI agent that operates your desktop"
 ```
 
@@ -277,8 +277,8 @@ Save as `ruleset.json` (not in the repo, or delete it afterwards):
 ```
 
 ```bash
-gh api -X POST repos/mandeepsng/moveclick/rulesets --input ruleset.json
-gh api repos/mandeepsng/moveclick/rulesets          # lists it, check "enforcement": "active"
+gh api -X POST repos/BuildsMandeep/moveclick/rulesets --input ruleset.json
+gh api repos/BuildsMandeep/moveclick/rulesets          # lists it, check "enforcement": "active"
 ```
 
 When a second maintainer joins, change `required_approving_review_count` to `1` (Settings →

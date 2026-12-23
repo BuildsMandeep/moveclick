@@ -19,7 +19,7 @@ You do not need write access to this repository. Every contribution goes through
    ```bash
    git clone https://github.com/<your-username>/moveclick.git
    cd moveclick
-   git remote add upstream https://github.com/mandeepsng/moveclick.git
+   git remote add upstream https://github.com/BuildsMandeep/moveclick.git
    ```
 
 3. **Create a branch** from an up-to-date `main`:
