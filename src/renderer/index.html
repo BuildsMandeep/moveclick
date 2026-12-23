@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://localhost:*; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>MoveClick</title>
+    <style>
+      body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, sans-serif; margin: 24px; color: #162033; background: #e9eef3; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      section { background: #fff; border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+      pre { white-space: pre-wrap; word-break: break-word; margin: 0; font-size: 12px; max-height: 260px; overflow: auto; }
+      form { display: flex; gap: 8px; }
+      input { flex: 1; padding: 8px; font: inherit; }
+      button { padding: 8px 14px; font: inherit; }
+      #screen { max-width: 100%; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>MoveClick</h1>
+    <p>Development shell. The real interface arrives in Part 8.</p>
+    <section><form id="run"><input id="goal" placeholder="What should the agent do?" /><button>Run</button><button type="button" id="stop">Stop</button></form><p id="error"></p></section>
+    <section><pre id="status">Loading…</pre></section>
+    <section><img id="screen" alt="" /><pre id="log"></pre></section>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

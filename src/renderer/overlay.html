@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://localhost:*; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>MoveClick overlay</title>
+    <style>
+      html, body { margin: 0; background: transparent; overflow: hidden; user-select: none; }
+      .hud { box-sizing: border-box; margin: 6px; padding: 12px 14px; border-radius: 14px; background: rgba(22, 32, 51, 0.94); color: #fff;
+        font: 13px/1.35 -apple-system, BlinkMacSystemFont, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+      .row { display: flex; align-items: center; gap: 8px; }
+      .text { flex: 1; min-width: 0; }
+      .status { font-weight: 600; }
+      .detail { opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      button { font: inherit; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; background: rgba(255,255,255,.14); color: #fff; }
+      button.stop { background: #d93b3b; }
+      button.allow { background: #b97800; }
+      #confirm { margin-top: 10px; display: none; }
+      #confirm p { margin: 4px 0 8px; }
+      .hint { opacity: .6; font-size: 11px; margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="hud">
+      <div class="row">
+        <div class="text"><div class="status" id="status">Starting…</div><div class="detail" id="detail"></div></div>
+        <button id="pause">Pause</button><button class="stop" id="stop">Stop</button>
+      </div>
+      <div id="confirm">
+        <p id="why"></p>
+        <div class="row"><button class="allow" id="allow">Allow</button><button id="deny">Deny</button></div>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+    <script type="module" src="./overlay.ts"></script>
+  </body>
+</html>

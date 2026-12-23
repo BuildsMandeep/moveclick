@@ -91,14 +91,29 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending
 - [x] Atomic writes (temp + rename), owner-only file permissions, corrupt files kept as `*.corrupt-<time>`
 - [x] Tests — 79 new (302 total), mutation-checked (18/18 real mutations caught)
 
-## Part 7 — Electron main process
+## Part 7 — Electron main process ✅
 
-- [ ] App lifecycle + main window (sandbox, contextIsolation, no nodeIntegration)
-- [ ] Preload bridge — typed `window.agent` API only
-- [ ] IPC handlers (input validation, never return secrets)
-- [ ] Overlay HUD window (always on top while running)
-- [ ] Global emergency stop — `Cmd+Shift+Esc`
-- [ ] Hide main window while agent runs, bring back after
+- [x] App lifecycle + main window (sandbox, contextIsolation, no nodeIntegration) — `src/main/index.ts`, `src/main/windows.ts`
+  - [x] `app.enableSandbox()`, single-instance lock, navigation/redirect/new-window/webview blocked, all web permissions denied, CSP in both pages
+  - [x] Clean quit: stops the agent and the helper first (also on Ctrl+C / SIGTERM) — verified, exit 0, no processes left
+- [x] Preload bridge — typed `window.agent` API only — `src/preload/index.ts`, contract in `src/shared/ipc.ts`
+- [x] IPC handlers (input validation, never return secrets) — `src/main/ipc.ts`
+  - [x] Only our windows' top frames may call; the overlay may only use state/pause/resume/stop/confirm
+  - [x] Every argument type-checked; results wrapped (`IpcResult`) so the UI gets clean messages
+  - [x] Unexpected errors: generic message to the UI, redacted details to the log
+- [x] App logic in an Electron-free `AgentService` (start checks, confirmations, history saving, event redaction) — `src/main/service.ts`
+- [x] Overlay HUD window (always on top while running, never takes focus, left out of screenshots)
+  - [x] Moves to another corner when the agent aims under it (`AvoidingDriver`) — verified live
+  - [x] Grows for confirmations; Allow/Deny clicks work without taking focus from the target app — verified live
+- [x] Global emergency stop — `Cmd+Shift+Esc` (registered only while a task runs; warns if another app owns it)
+- [x] Hide main window while agent runs, bring back after (or keep it visible and click-through if that setting is off)
+- [x] Temporary dev shell pages (`src/renderer/index.html`, `overlay.html`) until the React UI in Part 8
+- [x] Tests — 58 new (360 total), mutation-checked (17/17 caught)
+- [x] Live smoke test with a scripted local model (no API key): run, overlay avoidance, confirmation, history, window restore
+  - [x] Bug fix: main window stayed hidden after a task (`app.hide()` needs `app.show()` before showing a window)
+  - [x] Bug fix (helper): long-lived helper reported a stale frontmost app (NSWorkspace cache lagged ~3 s, once for a
+        whole task, after MoveClick hid itself) → frontmost app now comes from the window server (top normal window)
+- [ ] Re-run `npm run test:desktop` after the helper change (types into TextEdit, so run it when you are not using the Mac)
 
 ## Part 8 — UI (React + Tailwind)
 
@@ -117,6 +132,9 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending
 - [ ] Real run: "Open Safari and search for Laravel jobs"
 - [ ] Fix whatever breaks
 - [ ] README (setup, dev, build, permissions, BYOK), `.env.example`, LICENSE, third-party licenses
+- [ ] Move KeyStore to `safeStorage`'s async API (Electron 45 warns the sync API is deprecated)
+- [ ] Overlay: macOS logs "NSWindow does not support nonactivating panel styleMask" for `type: 'panel'`; works, but check on a clean macOS 26 install
+- [ ] Dev mode CSP vs React Refresh's inline preamble (decide in Part 8)
 
 ---
 

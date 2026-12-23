@@ -1,7 +1,7 @@
 // Provider-independent LLM interface used by the agent engine.
 // Each step is ONE stateless request: system prompt + tools + one user turn (text + screenshot).
 
-import type { Effort, ProviderId } from '../../shared/types'
+import type { Effort, ModelInfo, ProviderId } from '../../shared/types'
 
 /** JSON-Schema object describing a tool's arguments. */
 export interface JsonSchemaObject {
@@ -66,13 +66,8 @@ export interface StepResponse {
   model: string
 }
 
-export interface ModelInfo {
-  id: string
-  displayName?: string
-  /** true/false when the provider reports it, undefined when unknown. */
-  supportsImages?: boolean
-  deprecated?: boolean
-}
+// Shown in the model picker, so it lives with the other renderer-visible types.
+export type { ModelInfo } from '../../shared/types'
 
 export type ProviderErrorKind =
   | 'auth' // bad / missing key, no permission

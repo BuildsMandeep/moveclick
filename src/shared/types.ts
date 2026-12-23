@@ -104,6 +104,14 @@ export const SETTING_LIMITS = {
   maxTasks: { min: 1, max: 1000 }
 } as const
 
+export interface ModelInfo {
+  id: string
+  displayName?: string
+  /** true/false when the provider reports it, undefined when unknown. */
+  supportsImages?: boolean
+  deprecated?: boolean
+}
+
 export interface KeyStatus {
   provider: ProviderId
   hasKey: boolean
@@ -208,3 +216,5 @@ export type AgentEvent =
   | { type: 'screen'; taskId: string; dataUrl: string }
   | { type: 'confirm'; taskId: string; request: ConfirmationRequest }
   | { type: 'done'; task: TaskRecord }
+  /** Something the user should know that isn't tied to a step, e.g. the stop shortcut couldn't be registered. */
+  | { type: 'notice'; level: 'info' | 'warning'; message: string }
