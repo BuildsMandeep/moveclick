@@ -65,7 +65,7 @@ describe('registerIpc', () => {
     }
   })
 
-  it('lets the overlay use only pause/resume/stop/confirm/state', async () => {
+  it('lets the overlay use only app info, pause/resume/stop/confirm and state', async () => {
     const { handlers, callAs } = setup()
     for (const channel of handlers.keys()) {
       const res = await callAs('overlay', channel)

@@ -24,6 +24,7 @@
     "openai": "7.77.0"
   },
   "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "5.3.1",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
