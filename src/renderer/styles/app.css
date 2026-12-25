@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
+/* Same palette as the website (website/src/styles/global.css): a calm desk, ink text, and one
+   pointer blue for "the agent is acting". Amber is reserved for "needs your OK". */
+:root {
+  --desk: #e9eef3;
+  --surface: #ffffff;
+  --sunken: #f3f6f9;
+  --ink: #162033;
+  --muted: #566176;
+  --line: #cfd8e3;
+  --line-soft: #e2e8ef;
+  --pointer: #1f5eff;
+  --pointer-ink: #ffffff;
+  --pointer-soft: #dbe5ff;
+  --confirm: #9a6400;
+  --confirm-strong: #b97800;
+  --confirm-soft: #fff1d1;
+  --ok: #1d7f4e;
+  --ok-soft: #dcf3e6;
+  --danger: #c0352f;
+  --danger-soft: #fde3e1;
+  --shadow: 0 1px 2px rgb(22 32 51 / 0.06), 0 12px 32px -12px rgb(22 32 51 / 0.22);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #101826;
+    --surface: #18233a;
+    --sunken: #131d30;
+    --ink: #e6ecf5;
+    --muted: #9aa7bd;
+    --line: #2a3853;
+    --line-soft: #223047;
+    --pointer: #6e9bff;
+    --pointer-ink: #0c1424;
+    --pointer-soft: #1f2f55;
+    --confirm: #f0b43c;
+    --confirm-strong: #f0b43c;
+    --confirm-soft: #3a2c10;
+    --ok: #4cc38a;
+    --ok-soft: #13372a;
+    --danger: #ff7b72;
+    --danger-soft: #3d1a1c;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-pointer: var(--pointer);
+  --color-pointer-ink: var(--pointer-ink);
+  --color-pointer-soft: var(--pointer-soft);
+  --color-confirm: var(--confirm);
+  --color-confirm-strong: var(--confirm-strong);
+  --color-confirm-soft: var(--confirm-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --shadow-card: var(--shadow);
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'tnum' 0;
+  }
+  /* It's an app, not a page: text isn't selectable unless it's content. */
+  button,
+  nav,
+  [data-chrome] {
+    user-select: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--pointer);
+    outline-offset: 2px;
+  }
+  /* The overlay window is transparent; only the panel is drawn. */
+  html.overlay body {
+    background: transparent;
+    overflow: hidden;
+  }
+  ::selection {
+    background: var(--pointer-soft);
+  }
+}
+
+@utility drag {
+  -webkit-app-region: drag;
+}
+@utility no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* The newest step in a running task: a slow pulse on its marker. */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--pointer) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+.pulse {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

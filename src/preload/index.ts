@@ -8,10 +8,10 @@ import type { AgentEvent } from '../shared/types'
 async function call<T>(channel: IpcChannel, ...args: unknown[]): Promise<T> {
   const res = (await ipcRenderer.invoke(channel, ...args)) as IpcResult<T>
   if (res.ok) return res.value
-  // contextBridge passes only the message across, so the code goes in front of it.
-  const err = new Error(res.error.message)
-  err.name = res.error.code
-  throw err
+  // contextBridge copies only an Error's message to the page (not its name or other fields), so
+  // the code travels in front of the message as "[code] ". The renderer splits it off again
+  // (src/renderer/lib/errors.ts).
+  throw new Error(`[${res.error.code}] ${res.error.message}`)
 }
 
 const api: AgentApi = {

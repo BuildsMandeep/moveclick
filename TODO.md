@@ -115,15 +115,21 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending
         whole task, after MoveClick hid itself) → frontmost app now comes from the window server (top normal window)
 - [ ] Re-run `npm run test:desktop` after the helper change (types into TextEdit, so run it when you are not using the Mac)
 
-## Part 8 — UI (React + Tailwind)
+## Part 8 — UI (React + Tailwind) ✅
 
-- [ ] Layout + navigation
-- [ ] Dashboard: chat input, agent status, recent tasks
-- [ ] Workspace: live screen preview, current action, timeline, pause/resume/stop
-- [ ] Provider settings: provider, API key, test connection, model picker, effort
-- [ ] Permissions screen (status + open System Settings)
-- [ ] History screen (task list, step logs)
-- [ ] Overlay HUD UI (current step, pause/stop, confirmation dialog)
+- [x] Layout + navigation (sidebar: Home, History, Settings; window drags by the top strip, traffic lights inset)
+- [x] Dashboard: task box, first-run checklist, recent tasks, last-7-days usage (from history)
+- [x] Workspace: live screen preview, current phase, step timeline, pause/resume/stop, confirmation card, outcome
+- [x] Provider settings: provider, API key (tested before saving), server address, test connection, model picker, effort
+- [x] Permissions screen (status, ask macOS, open System Settings, re-checks on focus)
+- [x] Agent settings (hide window, step limit, screenshot size, history window, settle time, reset) and Privacy (history, thumbnails, limit, delete)
+- [x] History screen (filter, step logs with thumbnails, run again, delete)
+- [x] Overlay HUD UI (status, step, pause/resume, stop, confirmation)
+- [x] Light and dark mode; bundled font (CSP stays `font-src 'self'`)
+- [x] Dev mode CSP vs React Refresh: dev-only sha256 hash for Vite's inline preamble (no `'unsafe-inline'`)
+- [x] Bug fix: error codes were lost across contextBridge (it copies only the message), so "fix it" links never showed → codes now travel as `[code] message`
+- [x] Tests — 22 new (pure UI logic + dev CSP); every screen checked in the running app (dev and built) with a local fake model that only waits
+- Not built, on purpose: voice input and launch-at-login (Phase 2), so there are no placeholder buttons for them
 
 ## Part 9 — End-to-end test + docs
 
@@ -134,7 +140,6 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending
 - [ ] README (setup, dev, build, permissions, BYOK), `.env.example`, LICENSE, third-party licenses
 - [ ] Move KeyStore to `safeStorage`'s async API (Electron 45 warns the sync API is deprecated)
 - [ ] Overlay: macOS logs "NSWindow does not support nonactivating panel styleMask" for `type: 'panel'`; works, but check on a clean macOS 26 install
-- [ ] Dev mode CSP vs React Refresh's inline preamble (decide in Part 8)
 
 ---
 
@@ -147,5 +152,6 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending
 ## Later (Phase 2 / 3 — not in this MVP)
 
 - Multi-monitor selection, accessibility tree, local OCR, file management tools, voice input
-- Text-only planning model, cost estimates, retry from history
+- Text-only planning model, cost estimates, resume a failed task from the step that failed ("Run again" restarts from the beginning)
+- Launch at login, configurable shortcuts
 - Windows helper (SendInput + UI Automation), Linux X11 helper, plugin system, signed builds

@@ -47,6 +47,7 @@ export const EVENT_CHANNEL = 'agent:event'
 
 /** The overlay HUD may only use these. Everything else is main-window only. */
 export const OVERLAY_CHANNELS: ReadonlySet<IpcChannel> = new Set<IpcChannel>([
+  IPC.appInfo, // for the emergency-stop label
   IPC.state,
   IPC.pause,
   IPC.resume,
