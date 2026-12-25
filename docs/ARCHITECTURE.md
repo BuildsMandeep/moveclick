@@ -52,6 +52,9 @@ with fake providers and drivers.
 - A separate helper binary has no ABI coupling, is testable from plain Node, and can be
   swapped per OS behind the same `DesktopDriver` interface (Windows: a C#/.NET helper using
   `SendInput` + UI Automation; Linux: an X11 helper — Phase 3).
+- The front app is read from the window server (owner of the top normal window), not from
+  `NSWorkspace.frontmostApplication`: in a long-lived helper that cached value lagged seconds behind,
+  once for a whole task, after MoveClick hid itself.
 - The helper exposes a closed command set. It never runs a shell. App launch uses
   `/usr/bin/open -a <name>` with an argument vector and a strict name whitelist.
 
@@ -115,6 +118,25 @@ The model can call only these tools (one per step): `click`, `double_click`, `ri
 `switch_application`, `wait`, `finish`. Every call is validated (types, ranges, key names,
 text length, coordinates within the screenshot) before anything touches the desktop.
 There is **no** shell/code-execution tool.
+
+### 3.5a Main process, windows and IPC (`src/main/index.ts`, `windows.ts`, `ipc.ts`, `service.ts`)
+- **AgentService** holds all app logic and has no Electron import: start checks (goal, model, key, address,
+  permissions, one task at a time), confirmations, saving history at the start and end of a task, and
+  redacting every event with all saved keys before it reaches a window. Tested in plain Node.
+- **IPC** (`src/shared/ipc.ts` is the contract): the renderer sees only `window.agent`. Each channel checks
+  that the caller is the top frame of one of our windows, type-checks every argument, and returns
+  `IpcResult` (`{ ok, value }` or `{ ok: false, error: { code, message } }`). The overlay may only call
+  state / pause / resume / stop / confirm. Nothing returned contains a key.
+- **Windows**: every renderer is sandboxed (`app.enableSandbox()`), context-isolated, without Node.
+  Navigation away from the app, new windows, webviews and all web permissions are refused; https links
+  open in the browser. Both pages set a CSP.
+- **While a task runs**: the main window hides (or stays visible but click-through and unfocusable if
+  `hideWindowWhileRunning` is off), the overlay shows without taking focus, and `Cmd+Shift+Esc` stops the
+  task. Afterwards the main window comes back.
+- **Overlay vs the agent's clicks**: our windows are left out of screenshots (`excludePids`), so the model
+  can aim at something under the overlay. `AvoidingDriver` wraps the driver and, before every pointer
+  action, moves the overlay to a corner that covers none of the target points (or hides it for that
+  action if every corner is blocked).
 
 ### 3.6 Safety
 - Global emergency stop: `Cmd+Shift+Esc` (registered as a global shortcut while running).

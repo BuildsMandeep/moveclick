@@ -354,8 +354,25 @@ func typeText(_ text: String) {
 
 // MARK: - Applications / windows
 
+/// The app whose window is on top, asked of the window server on every call.
+/// NSWorkspace.frontmostApplication is a cached value that a long-lived helper sees seconds
+/// late (measured: ~3 s after another app hid itself, sometimes for a whole task), so it is
+/// only the fallback for when no normal window is on screen.
+func frontmostPid() -> pid_t? {
+    if let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]],
+       let top = list.first(where: { w in
+           (w[kCGWindowLayer as String] as? Int) == 0 &&
+           ((w[kCGWindowAlpha as String] as? Double) ?? 1) > 0 &&
+           ((w[kCGWindowBounds as String] as? [String: Any]).flatMap { CGRect(dictionaryRepresentation: $0 as CFDictionary) }.map { $0.width > 1 && $0.height > 1 } ?? false)
+       }),
+       let pid = top[kCGWindowOwnerPID as String] as? Int32 {
+        return pid
+    }
+    return NSWorkspace.shared.frontmostApplication?.processIdentifier
+}
+
 func frontmostApp() -> [String: Any] {
-    guard let app = NSWorkspace.shared.frontmostApplication else { return [:] }
+    guard let pid = frontmostPid(), let app = NSRunningApplication(processIdentifier: pid) else { return [:] }
     var info: [String: Any] = [
         "name": app.localizedName ?? "",
         "bundleId": app.bundleIdentifier ?? "",
@@ -433,7 +450,7 @@ func activateApp(_ name: String) throws -> [String: Any] {
 func waitUntilFrontmost(_ pid: pid_t, timeout: TimeInterval = 1.5) -> Bool {
     let deadline = Date().addingTimeInterval(timeout)
     repeat {
-        if NSWorkspace.shared.frontmostApplication?.processIdentifier == pid { return true }
+        if frontmostPid() == pid { return true }
         usleep(50_000)
     } while Date() < deadline
     return false
