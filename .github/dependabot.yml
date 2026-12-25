@@ -1,16 +1,29 @@
 version: 2
+# Version updates wait 14 days after a release before a PR is opened, so a bad or compromised
+# release has time to be noticed and pulled. Security updates are not delayed by this.
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+    ignore:
+      # Must match the Node.js version inside Electron (Node 24 in Electron 45), not the newest
+      # Node. Bump the major by hand when Electron moves to a newer Node.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /website
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    cooldown:
+      default-days: 14
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14

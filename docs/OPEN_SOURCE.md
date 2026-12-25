@@ -307,7 +307,8 @@ A pull request from a fork runs *their* code in *your* CI, so:
 - [ ] Settings → Code security: enable **Dependabot alerts**, **Dependabot security updates**,
       **secret scanning** and **push protection**, and **private vulnerability reporting**
       (referenced from `SECURITY.md`).
-- [x] `.github/dependabot.yml` for `npm` and `github-actions`, weekly.
+- [x] `.github/dependabot.yml` for `npm` and `github-actions`, weekly, with a 14-day cooldown on
+  version updates. `@types/node` major bumps are ignored: they must follow Electron's Node version.
 - [ ] Enable GitHub Discussions for questions, keep Issues for bugs and features.
 - [ ] Add `CODEOWNERS` once there is more than one maintainer.
 
