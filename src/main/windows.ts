@@ -1,7 +1,7 @@
 // The app's two windows: the main window and the overlay HUD that floats on top while the
 // agent works. Both are sandboxed, context-isolated and have no Node access.
 
-import { app, BrowserWindow, screen, type IpcMainInvokeEvent, type WebContents } from 'electron'
+import { app, BrowserWindow, nativeTheme, screen, type IpcMainInvokeEvent, type WebContents } from 'electron'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { AgentEvent } from '../shared/types'
@@ -45,7 +45,10 @@ export class WindowManager {
       minHeight: 600,
       show: false,
       title: 'MoveClick',
-      backgroundColor: '#e9eef3',
+      // Same as the page background (--desk), so there is no flash before the page paints.
+      backgroundColor: nativeTheme.shouldUseDarkColors ? '#101826' : '#e9eef3',
+      // The sidebar runs under the traffic lights; the page marks where the window can be dragged.
+      ...(process.platform === 'darwin' ? { titleBarStyle: 'hiddenInset' as const, trafficLightPosition: { x: 16, y: 16 } } : {}),
       webPreferences: this.webPreferences()
     })
     win.once('ready-to-show', () => win.show())

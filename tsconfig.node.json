@@ -14,5 +14,5 @@
     "composite": true,
     "noEmit": true
   },
-  "include": ["src/main/**/*", "src/preload/**/*", "src/shared/**/*", "tests/**/*", "electron.vite.config.ts", "vitest.config.mts"]
+  "include": ["src/main/**/*", "src/preload/**/*", "src/shared/**/*", "src/renderer/lib/**/*", "tests/**/*", "electron.vite.config.ts", "build-tools/**/*", "vitest.config.mts"]
 }

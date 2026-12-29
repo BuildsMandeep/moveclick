@@ -126,7 +126,9 @@ There is **no** shell/code-execution tool.
 - **IPC** (`src/shared/ipc.ts` is the contract): the renderer sees only `window.agent`. Each channel checks
   that the caller is the top frame of one of our windows, type-checks every argument, and returns
   `IpcResult` (`{ ok, value }` or `{ ok: false, error: { code, message } }`). The overlay may only call
-  state / pause / resume / stop / confirm. Nothing returned contains a key.
+  app info / state / pause / resume / stop / confirm. Nothing returned contains a key. The preload turns a
+  failed result into `Error("[code] message")`: contextBridge copies only an error's message to the page,
+  so the code rides in front of it and `src/renderer/lib/errors.ts` splits it off again.
 - **Windows**: every renderer is sandboxed (`app.enableSandbox()`), context-isolated, without Node.
   Navigation away from the app, new windows, webviews and all web permissions are refused; https links
   open in the browser. Both pages set a CSP.
@@ -137,6 +139,27 @@ There is **no** shell/code-execution tool.
   can aim at something under the overlay. `AvoidingDriver` wraps the driver and, before every pointer
   action, moves the overlay to a corner that covers none of the target points (or hides it for that
   action if every corner is blocked).
+
+### 3.5b User interface (`src/renderer/`)
+- React + Tailwind, no router or state library: `app/data.tsx` loads settings, key status, permissions and
+  history once, subscribes to agent events, and refreshes permissions whenever the window gets focus
+  (the user may have just changed them in System Settings).
+- Event handling lives in plain functions (`lib/run.ts` reduces `AgentEvent`s into what's shown,
+  `lib/setup.ts` mirrors `AgentService.start()`'s checks so Home can list what's missing before Run).
+  They have no DOM or React imports and are unit-tested.
+- Screens: **Home** (task box, first-run checklist, recent tasks, last-7-days usage from history; while a
+  task runs or until dismissed it becomes the live workspace with the last screenshot, the current phase,
+  the step timeline, Pause / Resume / Stop and the confirmation card), **History** (filter, steps with
+  thumbnails, run again, delete), **Settings** (AI provider, permissions, agent, privacy).
+- A new key is tested with the provider before it's saved (with a "Save anyway" for endpoints that
+  can't list models); the model picker hides models the provider reports as image-blind or retired.
+- The overlay (`overlay/Hud.tsx`) is the same React build in a 360-point panel: status, step, Pause /
+  Resume, Stop, and Allow once / Don't allow.
+- The font (Schibsted Grotesk, OFL) is bundled, so the CSP keeps `font-src 'self'` and the app works
+  offline. Light and dark follow the system.
+- **Dev mode and the CSP**: React Fast Refresh needs one inline script. `build-tools/dev-csp.ts` adds that
+  script's sha256 hash to `script-src` in dev only, instead of allowing `'unsafe-inline'`. Built pages have
+  no inline scripts and ship the CSP unchanged.
 
 ### 3.6 Safety
 - Global emergency stop: `Cmd+Shift+Esc` (registered as a global shortcut while running).
@@ -214,7 +237,13 @@ src/main/
   providers/                       LLMProvider interface, Anthropic, OpenAI-compatible
   store/                           keystore (safeStorage), settings, history
 src/preload/index.ts               contextBridge API (no raw ipcRenderer exposure)
-src/renderer/                      React + Tailwind UI (main window + overlay)
+src/renderer/                      React + Tailwind UI
+  app/                             shell, sidebar, data context
+  screens/                         Home, Workspace, History, Settings (+ settings/ tabs)
+  overlay/                         floating HUD shown while a task runs
+  lib/                             pure logic: event reducer, setup checks, formatting, errors
+  ui/                              shared components and icons
+build-tools/dev-csp.ts             dev-only CSP hashes for Vite's inline scripts
 tests/                             vitest unit tests; tests/integration = real desktop
 ```
 
